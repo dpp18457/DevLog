@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Write Post</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+  <a href="index.html">Home</a>
+</nav>
+
+<h1>Write a New Post</h1>
+
+<form id="postForm">
+  <input type="text" id="title" placeholder="Title" required /><br><br>
+
+  <textarea id="body" placeholder="Post content" required></textarea><br><br>
+
+  <select id="category">
+    <option value="Tech">Tech</option>
+    <option value="Life">Life</option>
+    <option value="Education">Education</option>
+  </select><br><br>
+
+  <button type="submit">Publish</button>
+</form>
+
+<script>
+document.getElementById("postForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const post = {
+    title: title.value,
+    body: body.value,
+    category: category.value
+  };
+
+  await fetch("http://localhost:3000/posts", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(post)
+  });
+
+  window.location.href = "index.html";
+});
+</script>
+
+</body>
+</html>

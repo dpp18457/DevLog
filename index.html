@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>DevLog</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+  <a href="index.html">Home</a> |
+  <a href="write.html">Write a Post</a>
+</nav>
+
+<h1>All Posts</h1>
+
+<select id="filter" onchange="loadPosts()">
+  <option value="All">All</option>
+  <option value="Tech">Tech</option>
+  <option value="Life">Life</option>
+  <option value="Education">Education</option>
+</select>
+
+<div id="posts"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
